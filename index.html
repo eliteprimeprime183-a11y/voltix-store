@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080a">
+  <meta name="description" content="Fones de ouvido e acessórios tecnológicos com estilo. Conheça a VOLTIX e peça pelo WhatsApp.">
+  <title>VOLTIX | Fones de Ouvido e Acessórios</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08080a;
+      --surface: #15151c;
+      --surface-2: #101015;
+      --line: #292933;
+      --text: #f4f4f6;
+      --muted: #a1a1ae;
+      --yellow: #ffd400;
+      --blue: #00a8ff;
+      --green: #25d366;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      background:
+        radial-gradient(800px 400px at 90% -8%, rgb(0 168 255 / 10%), transparent),
+        radial-gradient(700px 360px at -8% 12%, rgb(255 212 0 / 6%), transparent),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .wrap { width: min(1180px, calc(100% - 36px)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgb(8 8 10 / 90%);
+      backdrop-filter: blur(14px);
+    }
+    .bar { min-height: 70px; display: flex; align-items: center; gap: 24px; }
+    .logo { color: var(--yellow); font-size: 25px; font-weight: 950; letter-spacing: 3px; }
+    .logo span { color: var(--blue); }
+    .nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+    .nav a, .nav button {
+      padding: 9px 12px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav a:hover, .nav button:hover { color: var(--yellow); background: rgb(255 212 0 / 8%); }
+    .cart-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 14px !important;
+      border-radius: 12px !important;
+      background: var(--yellow) !important;
+      color: #08080a !important;
+      font-weight: 850 !important;
+    }
+    .cart-count {
+      display: grid;
+      min-width: 22px;
+      height: 22px;
+      place-items: center;
+      padding-inline: 5px;
+      border-radius: 20px;
+      background: #08080a;
+      color: var(--yellow);
+      font-size: 12px;
+    }
+    .menu-toggle { display: none; }
+    main { min-height: 65vh; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      margin: 28px 0;
+      padding: clamp(36px, 7vw, 76px) clamp(24px, 6vw, 64px);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: linear-gradient(115deg, #050506 35%, #07131c);
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      top: -110px;
+      right: -80px;
+      width: 420px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgb(0 168 255 / 32%), transparent 68%);
+      content: "";
+    }
+    .hero::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--yellow), var(--blue));
+      content: "";
+    }
+    .hero-copy { max-width: 650px; }
+    .eyebrow { color: var(--blue); font-size: 12px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { max-width: 630px; margin: 12px 0; font-size: clamp(38px, 6vw, 66px); line-height: 1.03; letter-spacing: -2px; }
+    h1 span { color: var(--yellow); }
+    .hero p { max-width: 510px; margin: 16px 0 25px; color: var(--muted); font-size: 18px; }
+    .hero-art {
+      position: absolute;
+      right: 7%;
+      bottom: 10%;
+      color: var(--yellow);
+      font-size: clamp(110px, 20vw, 230px);
+      filter: drop-shadow(0 0 35px rgb(0 168 255 / 25%));
+      opacity: .8;
+      transform: rotate(-12deg);
+      user-select: none;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: var(--yellow);
+      color: #08080a;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { background: #ffbd00; transform: translateY(-2px); }
+    .button.secondary { border-color: var(--line); background: transparent; color: var(--text); }
+    .button.secondary:hover { border-color: var(--blue); background: rgb(0 168 255 / 8%); }
+    .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 54px; }
+    .benefit {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .benefit-icon { font-size: 25px; }
+    .benefit strong { display: block; color: var(--yellow); }
+    .benefit small { color: var(--muted); }
+    section { scroll-margin-top: 92px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    h2 { margin: 0; font-size: 28px; }
+    .section-heading p { margin: 4px 0 0; color: var(--muted); }
+    .section-heading h2::after { display: block; width: 54px; height: 4px; margin-top: 7px; border-radius: 4px; background: linear-gradient(90deg, var(--yellow), var(--blue)); content: ""; }
+    .tools { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 15px; }
+    .search { flex: 1 1 240px; }
+    .search input {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .search input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgb(0 168 255 / 16%); }
+    .categories { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .chip {
+      padding: 8px 15px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { border-color: var(--yellow); background: var(--yellow); color: #08080a; }
+    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 17px; margin-bottom: 58px; }
+    .product {
+      display: flex;
+      overflow: hidden;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .product:hover { transform: translateY(-4px); border-color: rgb(0 168 255 / 65%); }
+    .product-art {
+      display: grid;
+      min-height: 210px;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 45%, rgb(0 168 255 / 18%), transparent 43%),
+        linear-gradient(145deg, #101018, #0b0b0f);
+      font-size: 88px;
+    }
+    .product-body { display: flex; flex: 1; flex-direction: column; gap: 7px; padding: 16px; }
+    .product-category { color: var(--blue); font-size: 11px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+    .product h3 { margin: 0; font-size: 17px; }
+    .product p { min-height: 40px; margin: 0; color: var(--muted); font-size: 13px; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; }
+    .price { color: var(--yellow); font-size: 22px; font-weight: 950; white-space: nowrap; }
+    .add-button { padding: 9px 12px; border: 0; border-radius: 10px; background: var(--yellow); color: #08080a; font-size: 13px; font-weight: 900; cursor: pointer; }
+    .add-button:hover { background: #ffbd00; }
+    .empty { grid-column: 1 / -1; padding: 44px 12px; color: var(--muted); text-align: center; }
+    .about {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 30px;
+      margin-bottom: 56px;
+      padding: clamp(22px, 4vw, 38px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(120deg, var(--surface), #0c1116);
+    }
+    .about p { max-width: 620px; color: var(--muted); }
+    .about-mark { color: var(--blue); font-size: clamp(50px, 10vw, 100px); font-weight: 950; letter-spacing: 4px; text-align: center; }
+    footer { margin-top: 20px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    .footer-row a:hover { color: var(--yellow); }
+    .overlay {
+      position: fixed;
+      z-index: 30;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgb(0 0 0 / 78%);
+      backdrop-filter: blur(5px);
+    }
+    .overlay[hidden] { display: none; }
+    .dialog {
+      width: min(540px, 100%);
+      max-height: min(760px, 92vh);
+      overflow: auto;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--surface);
+      box-shadow: 0 24px 80px rgb(0 0 0 / 50%);
+    }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 12px; }
+    .dialog-head h2 { font-size: 23px; }
+    .icon-button { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); cursor: pointer; }
+    .cart-lines { max-height: 45vh; overflow: auto; }
+    .cart-line { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .cart-line small { display: block; color: var(--muted); }
+    .line-controls { display: flex; align-items: center; gap: 8px; }
+    .line-controls button { width: 29px; height: 29px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); cursor: pointer; }
+    .line-controls button:hover { border-color: var(--yellow); color: var(--yellow); }
+    .line-total { align-self: center; color: var(--yellow); font-weight: 850; }
+    .cart-summary { display: flex; justify-content: space-between; margin: 18px 0; font-size: 19px; font-weight: 900; }
+    .cart-summary strong { color: var(--yellow); }
+    .dialog-actions { display: grid; gap: 9px; }
+    .toast { position: fixed; z-index: 50; right: 20px; bottom: 20px; padding: 12px 18px; border-radius: 12px; background: var(--yellow); color: #08080a; font-weight: 850; box-shadow: 0 6px 25px rgb(0 0 0 / 30%); }
+    .toast[hidden] { display: none; }
+    .whatsapp {
+      position: fixed;
+      z-index: 9;
+      right: 19px;
+      bottom: 19px;
+      display: grid;
+      width: 56px;
+      height: 56px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 6px 24px rgb(37 211 102 / 36%);
+      font-size: 25px;
+    }
+    @media (max-width: 760px) {
+      .bar { min-height: 64px; }
+      .menu-toggle { display: inline-grid; width: 42px; height: 42px; place-items: center; margin-left: auto; border: 1px solid var(--line); border-radius: 10px; background: transparent; font-size: 20px; cursor: pointer; }
+      .nav { position: absolute; top: 64px; right: 0; left: 0; display: none; align-items: stretch; padding: 12px 18px 18px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+      .nav.open { display: flex; flex-direction: column; }
+      .nav a, .nav button { text-align: left; }
+      .hero-art { right: 0; opacity: .18; }
+      .benefits { grid-template-columns: 1fr; gap: 9px; margin-bottom: 42px; }
+      .benefit { padding: 13px 15px; }
+      .about { grid-template-columns: 1fr; }
+      .about-mark { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="#" aria-label="VOLTIX - início">VOLT<span>IX</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="nav" id="siteNav" aria-label="Navegação principal">
+        <a href="#">Início</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#sobre">A loja</a>
+        <a href="#contato">Contato</a>
+        <button class="cart-trigger" id="openCart" aria-label="Abrir carrinho">🛒 Carrinho <span class="cart-count" id="cartCount">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <div class="eyebrow">Tecnologia que acompanha seu ritmo</div>
+          <h1 id="heroTitle">Seu som. Seu <span>estilo.</span></h1>
+          <p>Fones de ouvido e acessórios para transformar cada momento. Escolha seus favoritos e peça direto pelo WhatsApp.</p>
+          <a class="button" href="#produtos">EXPLORAR PRODUTOS <span aria-hidden="true">&nbsp; →</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">🎧</div>
+      </section>
+
+      <section class="benefits" aria-label="Vantagens VOLTIX">
+        <div class="benefit"><span class="benefit-icon" aria-hidden="true">💬</span><div><strong>Pedido fácil</strong><small>Finalize direto pelo WhatsApp</small></div></div>
+        <div class="benefit"><span class="benefit-icon" aria-hidden="true">🎵</span><div><strong>Som para todo momento</strong><small>Encontre seu próximo favorito</small></div></div>
+        <div class="benefit"><span class="benefit-icon" aria-hidden="true">✨</span><div><strong>Do seu jeito</strong><small>Praticidade e estilo no dia a dia</small></div></div>
+      </section>
+
+      <section id="produtos" aria-labelledby="productsTitle">
+        <div class="section-heading">
+          <div><h2 id="productsTitle">Destaques da loja</h2><p>Escolha seus produtos e monte seu pedido.</p></div>
+        </div>
+        <div class="tools">
+          <label class="search"><input id="searchInput" type="search" placeholder="Buscar produtos..." aria-label="Buscar produtos"></label>
+        </div>
+        <div class="categories" id="categories" aria-label="Filtrar por categoria"></div>
+        <div class="products" id="products" aria-live="polite"></div>
+      </section>
+
+      <section class="about" id="sobre">
+        <div>
+          <div class="eyebrow">Conheça a VOLTIX</div>
+          <h2>Tecnologia para o seu dia a dia.</h2>
+          <p>A VOLTIX é uma loja de fones de ouvido e acessórios tecnológicos. Explore os produtos, monte seu carrinho e fale com a gente para concluir seu pedido com praticidade.</p>
+          <a class="button secondary" href="#contato">FALE COM A GENTE</a>
+        </div>
+        <div class="about-mark" aria-hidden="true">VOLTIX</div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="contato">
+    <div class="wrap footer-row">
+      <span>© <span id="year"></span> VOLTIX. Todos os direitos reservados.</span>
+      <a id="footerWhatsApp" href="#" target="_blank" rel="noopener noreferrer">Fale com a VOLTIX no WhatsApp ↗</a>
+    </div>
+  </footer>
+
+  <div class="overlay" id="cartOverlay" hidden>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="dialog-head">
+        <h2 id="cartTitle">Seu carrinho</h2>
+        <button class="icon-button" id="closeCart" aria-label="Fechar carrinho">✕</button>
+      </div>
+      <div class="cart-lines" id="cartLines"></div>
+      <div class="cart-summary"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+      <div class="dialog-actions">
+        <a class="button" id="checkoutButton" href="#" target="_blank" rel="noopener noreferrer">CONTINUAR PELO WHATSAPP</a>
+        <button class="button secondary" id="continueShopping">Continuar comprando</button>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <a class="whatsapp" id="floatingWhatsApp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Conversar com a VOLTIX pelo WhatsApp">☏</a>
+
+  <script>
+    "use strict";
+    const WHATSAPP_NUMBER = "557598520620";
+    const products = [
+      { id: "fone-bluetooth", name: "Fone Bluetooth Pulse", category: "Fones de ouvido", price: 89.90, description: "Liberdade sem fios para acompanhar sua rotina.", icon: "🎧" },
+      { id: "fone-gamer", name: "Headset Gamer Pro", category: "Fones de ouvido", price: 149.90, description: "Conforto e imersão para suas partidas.", icon: "🎮" },
+      { id: "fone-intra", name: "Fone Intra-auricular", category: "Fones de ouvido", price: 39.90, description: "Compacto, leve e pronto para qualquer momento.", icon: "🎵" },
+      { id: "caixa-som", name: "Caixa de Som Portátil", category: "Acessórios", price: 119.90, description: "Leve sua música com você, dentro ou fora de casa.", icon: "🔊" },
+      { id: "carregador", name: "Carregador USB-C", category: "Acessórios", price: 49.90, description: "Carregamento prático para seus dispositivos.", icon: "🔌" },
+      { id: "suporte", name: "Suporte para Celular", category: "Acessórios", price: 29.90, description: "Mais conforto para assistir, trabalhar e conversar.", icon: "📱" }
+    ];
+    const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    const readCart = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("voltix_cart") || "[]");
+        return Array.isArray(saved) ? saved.filter(item =>
+          products.some(product => product.id === item.id) &&
+          Number.isInteger(item.quantity) && item.quantity > 0
+        ) : [];
+      } catch {
+        return [];
+      }
+    };
+    let cart = readCart();
+    let activeCategory = "Todos";
+    let toastTimer;
+
+    const $ = selector => document.querySelector(selector);
+    const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+    const saveCart = () => localStorage.setItem("voltix_cart", JSON.stringify(cart));
+    const money = value => currency.format(value);
+
+    function renderCategories() {
+      const categories = ["Todos", ...new Set(products.map(product => product.category))];
+      $("#categories").innerHTML = categories.map(category =>
+        `<button class="chip${category === activeCategory ? " active" : ""}" type="button" data-category="${escapeHTML(category)}" aria-pressed="${category === activeCategory}">${escapeHTML(category)}</button>`
+      ).join("");
+    }
+
+    function renderProducts() {
+      const query = $("#searchInput").value.trim().toLocaleLowerCase("pt-BR");
+      const filtered = products.filter(product =>
+        (activeCategory === "Todos" || product.category === activeCategory) &&
+        `${product.name} ${product.description} ${product.category}`.toLocaleLowerCase("pt-BR").includes(query)
+      );
+      $("#products").innerHTML = filtered.length ? filtered.map(product => `
+        <article class="product">
+          <div class="product-art" aria-hidden="true">${product.icon}</div>
+          <div class="product-body">
+            <div class="product-category">${escapeHTML(product.category)}</div>
+            <h3>${escapeHTML(product.name)}</h3>
+            <p>${escapeHTML(product.description)}</p>
+            <div class="product-footer">
+              <span class="price">${money(product.price)}</span>
+              <button class="add-button" type="button" data-add="${escapeHTML(product.id)}">ADICIONAR</button>
+            </div>
+          </div>
+        </article>`).join("") : '<p class="empty">Nenhum produto encontrado. Tente outra busca ou categoria.</p>';
+    }
+
+    function cartQuantity() {
+      return cart.reduce((total, item) => total + item.quantity, 0);
+    }
+
+    function renderCart() {
+      $("#cartCount").textContent = cartQuantity();
+      const lines = cart.map(item => {
+        const product = products.find(entry => entry.id === item.id);
+        return { ...product, quantity: item.quantity };
+      });
+      $("#cartLines").innerHTML = lines.length ? lines.map(item => `
+        <div class="cart-line">
+          <div><strong>${escapeHTML(item.name)}</strong><small>${money(item.price)} cada</small></div>
+          <span class="line-total">${money(item.price * item.quantity)}</span>
+          <div class="line-controls" aria-label="Quantidade de ${escapeHTML(item.name)}">
+            <button type="button" data-change="${escapeHTML(item.id)}" data-delta="-1" aria-label="Diminuir quantidade">−</button>
+            <span>${item.quantity}</span>
+            <button type="button" data-change="${escapeHTML(item.id)}" data-delta="1" aria-label="Aumentar quantidade">+</button>
+            <button type="button" data-remove="${escapeHTML(item.id)}" aria-label="Remover ${escapeHTML(item.name)}">×</button>
+          </div>
+          <span></span>
+        </div>`).join("") : '<p class="empty">Seu carrinho está vazio. Explore os produtos para começar.</p>';
+      const total = lines.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      $("#cartTotal").textContent = money(total);
+      $("#checkoutButton").href = whatsappLink(buildOrderMessage(lines, total));
+      $("#checkoutButton").setAttribute("aria-disabled", String(!lines.length));
+      $("#checkoutButton").style.opacity = lines.length ? "1" : ".5";
+      $("#checkoutButton").style.pointerEvents = lines.length ? "auto" : "none";
+    }
+
+    function buildOrderMessage(lines, total) {
+      if (!lines.length) return "Olá, VOLTIX! Gostaria de conhecer os produtos.";
+      const items = lines.map(item => `• ${item.name} — ${item.quantity}x (${money(item.price * item.quantity)})`).join("\n");
+      return `Olá, VOLTIX! Gostaria de fazer este pedido:\n\n${items}\n\n*Total: ${money(total)}*`;
+    }
+
+    function whatsappLink(message) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    function showToast(message) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 2300);
+    }
+
+    function closeCart() {
+      $("#cartOverlay").hidden = true;
+      $("#openCart").focus();
+    }
+
+    $("#categories").addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      renderCategories();
+      renderProducts();
+    });
+    $("#products").addEventListener("click", event => {
+      const button = event.target.closest("[data-add]");
+      if (!button) return;
+      const item = cart.find(entry => entry.id === button.dataset.add);
+      if (item) item.quantity += 1;
+      else cart.push({ id: button.dataset.add, quantity: 1 });
+      saveCart();
+      renderCart();
+      showToast("Adicionado ao carrinho!");
+    });
+    $("#searchInput").addEventListener("input", renderProducts);
+    $("#openCart").addEventListener("click", () => {
+      renderCart();
+      $("#cartOverlay").hidden = false;
+      $("#closeCart").focus();
+    });
+    $("#closeCart").addEventListener("click", closeCart);
+    $("#continueShopping").addEventListener("click", closeCart);
+    $("#cartOverlay").addEventListener("click", event => {
+      if (event.target === $("#cartOverlay")) closeCart();
+      const changeButton = event.target.closest("[data-change]");
+      if (changeButton) {
+        const item = cart.find(entry => entry.id === changeButton.dataset.change);
+        if (item) item.quantity += Number(changeButton.dataset.delta);
+        cart = cart.filter(entry => entry.quantity > 0);
+        saveCart();
+        renderCart();
+      }
+      const removeButton = event.target.closest("[data-remove]");
+      if (removeButton) {
+        cart = cart.filter(entry => entry.id !== removeButton.dataset.remove);
+        saveCart();
+        renderCart();
+      }
+    });
+    $("#cartOverlay").addEventListener("keydown", event => {
+      if (event.key === "Escape") closeCart();
+    });
+    $("#menuToggle").addEventListener("click", () => {
+      const open = $("#siteNav").classList.toggle("open");
+      $("#menuToggle").setAttribute("aria-expanded", String(open));
+      $("#menuToggle").setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    });
+    $("#siteNav").addEventListener("click", event => {
+      if (event.target.closest("a")) {
+        $("#siteNav").classList.remove("open");
+        $("#menuToggle").setAttribute("aria-expanded", "false");
+      }
+    });
+
+    const hello = "Olá, VOLTIX! Gostaria de mais informações.";
+    $("#floatingWhatsApp").href = whatsappLink(hello);
+    $("#footerWhatsApp").href = whatsappLink(hello);
+    $("#year").textContent = new Date().getFullYear();
+    renderCategories();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
